@@ -4,53 +4,48 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PixelForge</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2309090b'/%3E%3Crect x='4' y='4' width='6' height='6' rx='1' fill='%23ff3b30'/%3E%3Crect x='13' y='4' width='6' height='6' rx='1' fill='%23f4f4f5'/%3E%3Crect x='22' y='4' width='6' height='6' rx='1' fill='%2352525b'/%3E%3Crect x='4' y='13' width='6' height='6' rx='1' fill='%2352525b'/%3E%3Crect x='13' y='13' width='6' height='6' rx='1' fill='%23ff3b30'/%3E%3Crect x='22' y='13' width='6' height='6' rx='1' fill='%23f4f4f5'/%3E%3Crect x='4' y='22' width='6' height='6' rx='1' fill='%23f4f4f5'/%3E%3Crect x='13' y='22' width='6' height='6' rx='1' fill='%2352525b'/%3E%3Crect x='22' y='22' width='6' height='6' rx='1' fill='%23ff3b30'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='8' height='8' rx='1' fill='%23f4f4f5'/%3E%3Crect x='12' y='2' width='8' height='8' rx='1' fill='%23ff3b1d'/%3E%3Crect x='22' y='2' width='8' height='8' rx='1' fill='%23f4f4f5'/%3E%3Crect x='2' y='12' width='8' height='8' rx='1' fill='%2352525b'/%3E%3Crect x='12' y='12' width='8' height='8' rx='1' fill='%23f4f4f5'/%3E%3Crect x='22' y='12' width='8' height='8' rx='1' fill='%2352525b'/%3E%3Crect x='2' y='22' width='8' height='8' rx='1' fill='%23f4f4f5'/%3E%3Crect x='12' y='22' width='8' height='8' rx='1' fill='%2327272a'/%3E%3Crect x='22' y='22' width='8' height='8' rx='1' fill='%23ff3b1d'/%3E%3C/svg%3E">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
 
   :root {
     --bg: #09090b;
-    --surface: #0e0e11;
-    --surface-2: #141418;
-    --surface-3: #1c1c22;
-    --border: #1e1e24;
-    --border-hover: #2e2e38;
+    --bg-elevated: #0f0f12;
+    --bg-subtle: #16161a;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.16);
     --text: #f4f4f5;
-    --text-secondary: #a1a1aa;
-    --muted: #52525b;
-    --accent: #ff3b30;
-    --accent-soft: rgba(255, 59, 48, 0.12);
-    --radius: 6px;
+    --text-muted: #a1a1aa;
+    --text-faint: #52525b;
+    --accent: #ff3b1d;
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
   }
 
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   html, body {
     height: 100%;
     background: var(--bg);
     color: var(--text);
     font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.4;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
 
-  body {
+  .app {
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
   }
 
-  /* Header */
+  /* Top Bar */
   header {
     height: 52px;
     padding: 0 24px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--line);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -59,11 +54,14 @@
   }
 
   .brand {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 10px;
     text-decoration: none;
     color: var(--text);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: -0.02em;
   }
 
   .brand-mark {
@@ -74,114 +72,101 @@
     gap: 2px;
   }
 
-  .brand-mark span {
-    border-radius: 1px;
-    background: var(--muted);
-  }
-
-  .brand-mark span:nth-child(1),
-  .brand-mark span:nth-child(5),
-  .brand-mark span:nth-child(9) {
-    background: var(--accent);
-  }
-
+  .brand-mark span { background: var(--text); }
   .brand-mark span:nth-child(2),
-  .brand-mark span:nth-child(6),
-  .brand-mark span:nth-child(7) {
-    background: var(--text);
+  .brand-mark span:nth-child(9) { background: var(--accent); }
+  .brand-mark span:nth-child(4),
+  .brand-mark span:nth-child(6) { background: var(--text-faint); }
+  .brand-mark span:nth-child(8) { background: #27272a; }
+
+  .brand-sub {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-faint);
+    font-weight: 400;
+    margin-left: 4px;
   }
 
-  .brand-name {
-    font-size: 0.875rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-  }
-
-  .header-right {
+  .top-actions {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 4px;
   }
 
-  .header-meta {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: var(--muted);
-    letter-spacing: 0.02em;
-  }
-
-  .text-action {
-    background: none;
-    border: none;
-    color: var(--text-secondary);
+  .text-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-muted);
     font-family: var(--font-sans);
-    font-size: 0.78rem;
+    font-size: 12px;
     font-weight: 500;
-    cursor: pointer;
-    padding: 4px 8px;
+    padding: 5px 10px;
     border-radius: 4px;
-    transition: color 0.15s, background 0.15s;
+    cursor: pointer;
+    transition: color 0.15s, background 0.15s, border-color 0.15s;
   }
 
-  .text-action:hover {
+  .text-btn:hover {
     color: var(--text);
-    background: var(--surface-2);
+    background: var(--bg-subtle);
   }
 
-  /* Studio Shell */
-  .studio {
+  /* Main Split Shell */
+  .shell {
     flex: 1;
     display: grid;
-    grid-template-columns: 312px 1fr;
+    grid-template-columns: 308px 1fr;
     min-height: 0;
   }
 
-  /* Sidebar Controls */
-  .sidebar {
-    border-right: 1px solid var(--border);
-    background: var(--surface);
+  /* Left Inspector */
+  .inspector {
+    border-right: 1px solid var(--line);
+    background: var(--bg);
     display: flex;
     flex-direction: column;
     overflow-y: auto;
   }
 
-  .sidebar-section {
+  .inspector-block {
     padding: 18px 20px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--line);
   }
 
-  .sidebar-section:last-child {
+  .inspector-block:last-child {
     border-bottom: none;
   }
 
-  .section-title {
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--muted);
-    margin-bottom: 14px;
+  .block-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    margin-bottom: 12px;
   }
 
-  /* Drop Zone */
+  .block-title {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+
+  /* Minimal Drop Zone */
   .drop-zone {
     position: relative;
-    border: 1px dashed var(--border-hover);
-    border-radius: var(--radius);
-    padding: 20px 14px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-elevated);
+    padding: 18px 14px;
     text-align: center;
     cursor: pointer;
-    background: var(--bg);
     transition: border-color 0.15s, background 0.15s;
   }
 
   .drop-zone:hover,
   .drop-zone.drag-over {
-    border-color: var(--text-secondary);
-    background: var(--surface-2);
+    border-color: var(--text);
+    background: var(--bg-subtle);
   }
 
   .drop-zone input {
@@ -194,44 +179,41 @@
   }
 
   .drop-label {
-    font-size: 0.78rem;
-    color: var(--text-secondary);
-    line-height: 1.5;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
   }
 
   .drop-label strong {
     color: var(--text);
-    font-weight: 500;
+    font-weight: 600;
   }
 
-  .drop-sub {
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    color: var(--muted);
+  .drop-hint {
     margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-faint);
   }
 
-  /* Source Bar */
-  .source-bar {
+  /* Source Preview Strip */
+  .source-row {
     display: none;
     align-items: center;
     gap: 10px;
-    padding: 8px 10px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    margin-top: 10px;
+    padding: 8px;
+    border: 1px solid var(--line);
+    background: var(--bg-elevated);
   }
 
-  .source-bar.visible {
-    display: flex;
-  }
+  .source-row.visible { display: flex; }
 
-  .source-thumb {
+  .thumb-preview {
     width: 36px;
     height: 36px;
-    border-radius: 4px;
     object-fit: cover;
-    border: 1px solid var(--border);
+    background: var(--bg);
     flex-shrink: 0;
   }
 
@@ -241,7 +223,7 @@
   }
 
   .source-name {
-    font-size: 0.75rem;
+    font-size: 12px;
     font-weight: 500;
     color: var(--text);
     white-space: nowrap;
@@ -251,86 +233,79 @@
 
   .source-dims {
     font-family: var(--font-mono);
-    font-size: 0.65rem;
-    color: var(--muted);
-    margin-top: 2px;
+    font-size: 10px;
+    color: var(--text-faint);
+    margin-top: 1px;
   }
 
-  .icon-clear {
-    background: none;
+  .clear-btn {
+    background: transparent;
     border: none;
-    color: var(--muted);
+    color: var(--text-faint);
     width: 24px;
     height: 24px;
-    border-radius: 4px;
     cursor: pointer;
-    display: grid;
-    place-items: center;
-    font-size: 0.75rem;
-    transition: color 0.15s, background 0.15s;
+    font-size: 14px;
+    line-height: 1;
+    transition: color 0.15s;
   }
 
-  .icon-clear:hover {
-    color: var(--text);
-    background: var(--surface-2);
-  }
+  .clear-btn:hover { color: var(--accent); }
 
   /* Presets */
-  .preset-row {
+  .preset-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 4px;
+    border: 1px solid var(--line);
   }
 
   .preset-btn {
-    padding: 6px 4px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    color: var(--text-secondary);
-    font-size: 0.7rem;
-    font-weight: 500;
+    background: transparent;
+    border: none;
+    border-right: 1px solid var(--line);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 7px 4px;
     cursor: pointer;
-    transition: all 0.15s;
-    text-align: center;
+    transition: color 0.15s, background 0.15s;
   }
 
+  .preset-btn:last-child { border-right: none; }
+
   .preset-btn:hover {
-    border-color: var(--border-hover);
     color: var(--text);
+    background: var(--bg-subtle);
   }
 
   .preset-btn.active {
-    background: var(--surface-3);
-    border-color: var(--text-secondary);
-    color: var(--text);
-  }
-
-  /* Sliders */
-  .control {
-    margin-bottom: 14px;
-  }
-
-  .control:last-child {
-    margin-bottom: 0;
-  }
-
-  .control-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 8px;
-  }
-
-  .control-label {
-    font-size: 0.76rem;
-    color: var(--text-secondary);
+    background: var(--text);
+    color: var(--bg);
     font-weight: 500;
   }
 
-  .control-val {
+  /* Sliders */
+  .field {
+    margin-bottom: 14px;
+  }
+
+  .field:last-child { margin-bottom: 0; }
+
+  .field-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 7px;
+  }
+
+  .field-label {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .field-val {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 11px;
     color: var(--text);
     font-variant-numeric: tabular-nums;
   }
@@ -339,331 +314,314 @@
     width: 100%;
     -webkit-appearance: none;
     appearance: none;
-    height: 2px;
-    background: var(--border-hover);
-    border-radius: 1px;
+    height: 1px;
+    background: var(--line-strong);
     outline: none;
     cursor: pointer;
     display: block;
+    margin: 6px 0;
   }
 
   input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
+    width: 10px;
+    height: 10px;
     background: var(--text);
-    border: 2px solid var(--surface);
+    border: none;
     cursor: pointer;
     transition: transform 0.12s, background 0.12s;
   }
 
   input[type="range"]::-webkit-slider-thumb:hover {
-    transform: scale(1.2);
+    transform: scale(1.25);
     background: var(--accent);
   }
 
   /* Segmented Control */
-  .segmented {
+  .seg {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 2px;
-    gap: 2px;
+    border: 1px solid var(--line);
   }
 
   .seg-btn {
     background: transparent;
     border: none;
-    color: var(--muted);
-    font-size: 0.72rem;
-    font-weight: 500;
-    padding: 6px 4px;
-    border-radius: 4px;
+    border-right: 1px solid var(--line);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 7px 4px;
     cursor: pointer;
-    transition: all 0.15s;
+    transition: background 0.15s, color 0.15s;
   }
 
-  .seg-btn:hover {
-    color: var(--text-secondary);
-  }
-
+  .seg-btn:last-child { border-right: none; }
+  .seg-btn:hover { color: var(--text); background: var(--bg-subtle); }
   .seg-btn.active {
-    background: var(--surface-3);
+    background: var(--bg-subtle);
     color: var(--text);
+    box-shadow: inset 0 -2px 0 var(--accent);
   }
 
-  .seg-4 {
-    grid-template-columns: repeat(4, 1fr);
+  /* Minimal Select */
+  select {
+    width: 100%;
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    color: var(--text);
+    padding: 8px 10px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.15s;
   }
 
-  /* Auto-update minimal row */
-  .toggle-line {
+  select:hover, select:focus { border-color: var(--line-strong); }
+
+  /* Auto-update toggle */
+  .auto-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: 14px;
+    margin-bottom: 14px;
   }
 
-  .toggle-line span {
-    font-size: 0.74rem;
-    color: var(--text-secondary);
+  .auto-label {
+    font-size: 12px;
+    color: var(--text-muted);
   }
 
   .switch {
     position: relative;
-    width: 32px;
-    height: 18px;
+    width: 30px;
+    height: 16px;
+    cursor: pointer;
   }
 
-  .switch input {
-    opacity: 0;
-    width: 0;
-    height: 0;
-  }
+  .switch input { opacity: 0; width: 0; height: 0; }
 
   .switch-track {
     position: absolute;
     inset: 0;
-    background: var(--border-hover);
-    border-radius: 999px;
-    cursor: pointer;
-    transition: background 0.15s;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-elevated);
+    transition: 0.15s;
   }
 
-  .switch-track::before {
+  .switch-track::after {
     content: '';
     position: absolute;
-    width: 12px;
-    height: 12px;
-    left: 3px;
-    top: 3px;
-    background: var(--text);
-    border-radius: 50%;
-    transition: transform 0.15s;
+    width: 10px;
+    height: 10px;
+    left: 2px;
+    top: 2px;
+    background: var(--text-faint);
+    transition: 0.15s;
   }
 
   .switch input:checked + .switch-track {
-    background: var(--accent);
+    border-color: var(--text);
   }
 
-  .switch input:checked + .switch-track::before {
+  .switch input:checked + .switch-track::after {
     transform: translateX(14px);
+    background: var(--text);
   }
 
-  /* Export Actions */
-  .sidebar-actions {
-    padding: 18px 20px;
-    margin-top: auto;
-    border-top: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .btn-primary {
+  /* Actions */
+  .btn-forge {
     width: 100%;
-    padding: 10px 14px;
+    height: 38px;
     background: var(--text);
     color: var(--bg);
     border: none;
-    border-radius: var(--radius);
-    font-size: 0.8rem;
+    font-family: var(--font-sans);
     font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.02em;
     cursor: pointer;
-    transition: opacity 0.15s, transform 0.1s;
+    transition: opacity 0.15s, background 0.15s;
   }
 
-  .btn-primary:hover:not(:disabled) {
-    opacity: 0.9;
-  }
+  .btn-forge:hover:not(:disabled) { opacity: 0.9; }
+  .btn-forge:disabled { opacity: 0.25; cursor: not-allowed; }
 
-  .btn-primary:active:not(:disabled) {
-    transform: scale(0.99);
-  }
-
-  .btn-primary:disabled {
-    opacity: 0.25;
-    cursor: not-allowed;
-  }
-
-  .action-row {
+  .export-row {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     gap: 6px;
+    margin-top: 8px;
   }
 
-  .btn-subtle {
-    padding: 8px 6px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    color: var(--text-secondary);
+  .btn-ghost {
+    height: 32px;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--text-muted);
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 11px;
     cursor: pointer;
-    transition: border-color 0.15s, color 0.15s;
-    text-align: center;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
   }
 
-  .btn-subtle:hover:not(:disabled) {
-    border-color: var(--border-hover);
+  .btn-ghost:hover:not(:disabled) {
+    border-color: var(--line-strong);
     color: var(--text);
+    background: var(--bg-subtle);
   }
 
-  .btn-subtle:disabled {
-    opacity: 0.25;
-    cursor: not-allowed;
-  }
+  .btn-ghost:disabled { opacity: 0.25; cursor: not-allowed; }
 
-  /* Progress Line */
   .progress-line {
     height: 1px;
-    background: var(--border);
+    background: var(--line);
+    margin-top: 12px;
     overflow: hidden;
     opacity: 0;
     transition: opacity 0.15s;
   }
 
-  .progress-line.active {
-    opacity: 1;
-  }
+  .progress-line.visible { opacity: 1; }
 
   .progress-fill {
     height: 100%;
     width: 0%;
     background: var(--accent);
-    transition: width 0.12s ease;
+    transition: width 0.1s linear;
   }
 
-  /* Viewport */
-  .viewport {
+  /* Right Stage */
+  .stage-wrap {
+    position: relative;
     display: flex;
     flex-direction: column;
-    background: var(--bg);
-    min-width: 0;
+    background-color: #0b0b0e;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 20px 20px;
+    min-height: 520px;
   }
 
-  .viewport-bar {
+  .stage-bar {
     height: 44px;
     padding: 0 20px;
-    border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(9, 9, 11, 0.72);
+    backdrop-filter: blur(8px);
   }
 
-  .viewport-stats {
+  .stage-meta {
     font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: var(--muted);
+    font-size: 11px;
+    color: var(--text-faint);
+    display: flex;
+    align-items: center;
+    gap: 14px;
     font-variant-numeric: tabular-nums;
   }
 
-  .viewport-stats span {
-    color: var(--text-secondary);
+  .stage-meta strong {
+    color: var(--text-muted);
+    font-weight: 500;
   }
 
-  .viewport-tools {
+  .stage-controls {
     display: flex;
     align-items: center;
     gap: 10px;
   }
 
-  .tool-group {
-    display: flex;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    padding: 2px;
+  .hud-seg {
+    display: inline-flex;
+    border: 1px solid var(--line);
+    background: var(--bg);
   }
 
-  .tool-btn {
+  .hud-btn {
     background: transparent;
     border: none;
-    color: var(--muted);
+    border-right: 1px solid var(--line);
+    color: var(--text-faint);
     font-family: var(--font-mono);
-    font-size: 0.66rem;
-    padding: 4px 8px;
-    border-radius: 3px;
+    font-size: 10px;
+    padding: 5px 10px;
     cursor: pointer;
     transition: color 0.15s, background 0.15s;
   }
 
-  .tool-btn:hover:not(:disabled) {
-    color: var(--text-secondary);
-  }
+  .hud-btn:last-child { border-right: none; }
+  .hud-btn:hover:not(:disabled) { color: var(--text); }
+  .hud-btn.active { color: var(--text); background: var(--bg-subtle); }
+  .hud-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 
-  .tool-btn.active {
-    background: var(--surface-3);
-    color: var(--text);
-  }
-
-  .tool-btn:disabled {
-    opacity: 0.3;
-    cursor: not-allowed;
-  }
-
-  /* Stage */
-  .stage-area {
+  .stage-viewport {
     flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 32px;
+    padding: 36px;
     overflow: auto;
     position: relative;
-    background-image: radial-gradient(#1c1c24 1px, transparent 1px);
-    background-size: 20px 20px;
   }
 
   /* Abstract Minimal Empty State */
   .empty-state {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     text-align: center;
-    max-width: 320px;
+    max-width: 280px;
   }
 
-  .abstract-motif {
+  .abstract-art {
     width: 96px;
     height: 96px;
-    margin-bottom: 24px;
-    opacity: 0.9;
+    margin: 0 auto 22px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 3px;
   }
 
+  .abstract-art span {
+    background: transparent;
+  }
+
+  .abstract-art .c1 { background: rgba(255, 255, 255, 0.06); }
+  .abstract-art .c2 { background: rgba(255, 255, 255, 0.16); }
+  .abstract-art .c3 { background: var(--text); }
+  .abstract-art .ca { background: var(--accent); }
+
   .empty-title {
-    font-size: 0.9rem;
+    font-size: 13px;
     font-weight: 500;
-    color: var(--text);
+    color: var(--text-muted);
     margin-bottom: 6px;
   }
 
   .empty-sub {
-    font-size: 0.78rem;
-    color: var(--muted);
-    line-height: 1.5;
-    margin-bottom: 16px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-faint);
   }
 
   .empty-link {
-    background: none;
+    display: inline-block;
+    margin-top: 14px;
+    background: transparent;
     border: none;
-    color: var(--text-secondary);
+    border-bottom: 1px solid var(--line-strong);
+    color: var(--text);
     font-family: var(--font-mono);
-    font-size: 0.72rem;
-    text-decoration: underline;
-    text-underline-offset: 4px;
+    font-size: 11px;
+    padding-bottom: 2px;
     cursor: pointer;
-    transition: color 0.15s;
+    transition: border-color 0.15s, color 0.15s;
   }
 
   .empty-link:hover {
     color: var(--accent);
+    border-color: var(--accent);
   }
 
   /* Canvas Stage */
@@ -671,19 +629,25 @@
     position: relative;
     display: none;
     line-height: 0;
-    border: 1px solid var(--border-hover);
-    background: #09090b;
+    border: 1px solid var(--line-strong);
+    background-color: #121216;
+    background-image:
+      linear-gradient(45deg, #17171c 25%, transparent 25%),
+      linear-gradient(-45deg, #17171c 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #17171c 75%),
+      linear-gradient(-45deg, transparent 75%, #17171c 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
     user-select: none;
   }
 
-  .canvas-frame.visible {
-    display: inline-block;
-  }
+  .canvas-frame.visible { display: inline-block; }
 
   canvas#outputCanvas {
     display: block;
     max-width: 100%;
-    max-height: calc(100vh - 220px);
+    max-height: calc(100vh - 210px);
     image-rendering: pixelated;
     image-rendering: crisp-edges;
   }
@@ -702,7 +666,7 @@
     top: 0;
     bottom: 0;
     width: 1px;
-    background: var(--text);
+    background: var(--accent);
     pointer-events: none;
     display: none;
     z-index: 10;
@@ -713,18 +677,17 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: var(--text);
-    color: var(--bg);
+    width: 20px;
+    height: 20px;
+    background: var(--accent);
+    color: #fff;
     font-family: var(--font-mono);
-    font-size: 0.65rem;
+    font-size: 9px;
     display: grid;
     place-items: center;
   }
 
-  .compare-input {
+  .compare-range {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -733,55 +696,56 @@
     cursor: ew-resize;
     z-index: 12;
     display: none;
+    margin: 0;
   }
 
-  /* Palette Dock */
-  .palette-dock {
+  /* Bottom Palette Bar */
+  .palette-bar {
     display: none;
     padding: 10px 20px;
-    border-top: 1px solid var(--border);
-    background: var(--surface);
+    border-top: 1px solid var(--line);
+    background: var(--bg);
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+    gap: 14px;
   }
 
-  .palette-dock.visible {
-    display: flex;
+  .palette-bar.visible { display: flex; }
+
+  .palette-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-faint);
+    white-space: nowrap;
   }
 
   .palette-swatches {
     display: flex;
-    align-items: center;
-    gap: 4px;
-    flex-wrap: wrap;
+    flex: 1;
+    height: 16px;
+    overflow: hidden;
+    border: 1px solid var(--line);
   }
 
   .swatch {
-    width: 16px;
-    height: 16px;
-    border-radius: 3px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    flex: 1;
+    min-width: 6px;
+    height: 100%;
+    border: none;
     cursor: pointer;
-    transition: transform 0.12s;
+    transition: transform 0.1s;
   }
 
   .swatch:hover {
-    transform: scale(1.25);
-  }
-
-  .palette-hint {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    color: var(--muted);
-    white-space: nowrap;
+    transform: scaleY(1.25);
   }
 
   /* Footer */
   footer {
     height: 44px;
     padding: 0 24px;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--line);
     background: var(--bg);
     display: flex;
     align-items: center;
@@ -791,276 +755,305 @@
 
   .footer-note {
     font-family: var(--font-mono);
-    font-size: 0.68rem;
-    color: var(--muted);
+    font-size: 11px;
+    color: var(--text-faint);
   }
 
   .footer-links {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
   }
 
   .social-link {
-    width: 28px;
-    height: 28px;
-    border-radius: 4px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: var(--muted);
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--line);
+    color: var(--text-muted);
     text-decoration: none;
-    transition: color 0.15s, background 0.15s;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
   }
 
   .social-link:hover {
+    border-color: var(--line-strong);
     color: var(--text);
-    background: var(--surface-2);
+    background: var(--bg-subtle);
   }
 
   .social-link svg {
-    width: 14px;
-    height: 14px;
+    width: 13px;
+    height: 13px;
     fill: currentColor;
   }
 
-  @media (max-width: 860px) {
-    .studio {
-      grid-template-columns: 1fr;
-    }
-    .sidebar {
-      border-right: none;
-      border-bottom: 1px solid var(--border);
-    }
-    .stage-area {
-      min-height: 380px;
-      padding: 20px;
-    }
-    header, footer {
-      padding: 0 16px;
-    }
-    .header-meta {
-      display: none;
-    }
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 58px;
+    left: 24px;
+    background: var(--text);
+    color: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 7px 12px;
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+    transition: opacity 0.18s, transform 0.18s;
+    z-index: 100;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 880px) {
+    .shell { grid-template-columns: 1fr; }
+    .inspector { border-right: none; border-bottom: 1px solid var(--line); }
+    .stage-viewport { padding: 20px; min-height: 380px; }
+    canvas#outputCanvas { max-height: 60vh; }
+    header, footer { padding: 0 16px; }
+    .brand-sub { display: none; }
   }
 </style>
 </head>
 <body>
+<div class="app">
 
-<header>
-  <a class="brand" href="#">
-    <div class="brand-mark" aria-hidden="true">
-      <span></span><span></span><span></span>
-      <span></span><span></span><span></span>
-      <span></span><span></span><span></span>
+  <header>
+    <a class="brand" href="#">
+      <div class="brand-mark" aria-hidden="true">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+      </div>
+      PixelForge
+      <span class="brand-sub">LOCAL STUDIO</span>
+    </a>
+    <div class="top-actions">
+      <button class="text-btn" id="sampleBtn">Sample</button>
+      <button class="text-btn" id="pasteBtn">Paste</button>
+      <button class="text-btn" id="resetBtn">Reset</button>
     </div>
-    <span class="brand-name">PixelForge</span>
-  </a>
-  <div class="header-right">
-    <span class="header-meta">Client-side · Zero upload</span>
-    <button class="text-action" id="sampleBtn">Sample</button>
-    <button class="text-action" id="resetBtn">Reset</button>
-  </div>
-</header>
+  </header>
 
-<div class="studio">
-  <aside class="sidebar">
-    <div class="sidebar-section">
-      <div class="section-title">
-        <span>Source</span>
-        <span>Ctrl+V</span>
-      </div>
+  <main class="shell">
 
-      <div class="drop-zone" id="dropZone">
-        <input type="file" id="fileInput" accept="image/*">
-        <div class="drop-label"><strong>Drop image</strong> or browse</div>
-        <div class="drop-sub">PNG · JPG · WEBP · GIF</div>
-      </div>
-
-      <div class="source-bar" id="sourceBar">
-        <img id="thumbPreview" class="source-thumb" alt="Source thumbnail">
-        <div class="source-meta">
-          <div class="source-name" id="sourceName">image.png</div>
-          <div class="source-dims" id="sourceDims">0 × 0</div>
+    <aside class="inspector">
+      <div class="inspector-block">
+        <div class="block-head">
+          <span class="block-title">Source</span>
         </div>
-        <button class="icon-clear" id="clearSourceBtn" title="Remove image" aria-label="Remove image">✕</button>
-      </div>
-    </div>
-
-    <div class="sidebar-section">
-      <div class="section-title">Presets</div>
-      <div class="preset-row">
-        <button class="preset-btn" data-preset="retro8">8-Bit</button>
-        <button class="preset-btn" data-preset="gameboy">Lo-Fi</button>
-        <button class="preset-btn" data-preset="crisp16">16-Bit</button>
-        <button class="preset-btn" data-preset="poster">Poster</button>
-      </div>
-    </div>
-
-    <div class="sidebar-section">
-      <div class="section-title">Parameters</div>
-
-      <div class="control">
-        <div class="control-head">
-          <span class="control-label">Pixel Size</span>
-          <span class="control-val" id="pixelSizeVal">8px</span>
+        <div class="drop-zone" id="dropZone">
+          <input type="file" id="fileInput" accept="image/*">
+          <div class="drop-label"><strong>Drop image</strong> or browse</div>
+          <div class="drop-hint">PNG · JPG · WEBP · Ctrl+V</div>
         </div>
-        <input type="range" id="pixelSize" min="3" max="24" value="8" step="1">
-      </div>
-
-      <div class="control">
-        <div class="control-head">
-          <span class="control-label">Width</span>
-          <span class="control-val" id="outputResVal">512px</span>
-        </div>
-        <input type="range" id="outputRes" min="128" max="1024" value="512" step="64">
-      </div>
-
-      <div class="control">
-        <div class="control-head">
-          <span class="control-label">Colors</span>
-          <span class="control-val" id="colorDepthVal">32</span>
-        </div>
-        <input type="range" id="colorDepth" min="4" max="128" value="32" step="4">
-      </div>
-
-      <div class="control">
-        <div class="control-head">
-          <span class="control-label">Contrast</span>
-          <span class="control-val" id="contrastVal">1.1×</span>
-        </div>
-        <input type="range" id="contrast" min="80" max="180" value="110" step="5">
-      </div>
-
-      <div class="control">
-        <div class="control-head">
-          <span class="control-label">Saturation</span>
-          <span class="control-val" id="saturationVal">1.3×</span>
-        </div>
-        <input type="range" id="saturation" min="50" max="250" value="130" step="10">
-      </div>
-    </div>
-
-    <div class="sidebar-section">
-      <div class="section-title">Rendering</div>
-
-      <div class="control">
-        <div class="control-head">
-          <span class="control-label">Dithering</span>
-        </div>
-        <div class="segmented">
-          <button class="seg-btn" data-dither="none">None</button>
-          <button class="seg-btn active" data-dither="ordered">Ordered</button>
-          <button class="seg-btn" data-dither="floyd">Floyd-S</button>
+        <div class="source-row" id="sourceCard">
+          <img id="thumbPreview" class="thumb-preview" alt="Source thumbnail">
+          <div class="source-meta">
+            <div class="source-name" id="sourceName">image.png</div>
+            <div class="source-dims" id="sourceDims">0 × 0</div>
+          </div>
+          <button class="clear-btn" id="clearSourceBtn" title="Remove image" aria-label="Remove image">×</button>
         </div>
       </div>
 
-      <div class="control">
-        <div class="control-head">
-          <span class="control-label">Shape</span>
+      <div class="inspector-block">
+        <div class="block-head">
+          <span class="block-title">Presets</span>
         </div>
-        <div class="segmented seg-4">
-          <button class="seg-btn active" data-style="classic">Square</button>
-          <button class="seg-btn" data-style="grid">Grid</button>
-          <button class="seg-btn" data-style="rounded">Round</button>
-          <button class="seg-btn" data-style="circles">Dot</button>
-        </div>
-      </div>
-
-      <div class="toggle-line">
-        <span>Live preview</span>
-        <label class="switch">
-          <input type="checkbox" id="autoUpdateToggle" checked>
-          <span class="switch-track"></span>
-        </label>
-      </div>
-    </div>
-
-    <div class="progress-line" id="progressLine">
-      <div class="progress-fill" id="progressFill"></div>
-    </div>
-
-    <div class="sidebar-actions">
-      <button class="btn-primary" id="downloadBtn" disabled>Export PNG</button>
-      <div class="action-row">
-        <button class="btn-subtle" id="convertBtn" disabled>Render</button>
-        <button class="btn-subtle" id="downloadScaledBtn" disabled>4× PNG</button>
-        <button class="btn-subtle" id="copyBtn" disabled>Copy</button>
-      </div>
-    </div>
-  </aside>
-
-  <main class="viewport">
-    <div class="viewport-bar">
-      <div class="viewport-stats" id="viewportStats">No image loaded</div>
-      <div class="viewport-tools">
-        <div class="tool-group">
-          <button class="tool-btn active" id="compareOffBtn" disabled>Result</button>
-          <button class="tool-btn" id="compareSplitBtn" disabled>Split</button>
-          <button class="tool-btn" id="peekOriginalBtn" disabled>Hold Original</button>
-        </div>
-        <div class="tool-group">
-          <button class="tool-btn active" data-zoom="fit" disabled>Fit</button>
-          <button class="tool-btn" data-zoom="1" disabled>1×</button>
-          <button class="tool-btn" data-zoom="2" disabled>2×</button>
+        <div class="preset-grid">
+          <button class="preset-btn" data-preset="retro8">8-Bit</button>
+          <button class="preset-btn" data-preset="gameboy">Lo-Fi</button>
+          <button class="preset-btn" data-preset="crisp16">16-Bit</button>
+          <button class="preset-btn" data-preset="poster">Poster</button>
         </div>
       </div>
-    </div>
 
-    <div class="stage-area">
-      <div class="empty-state" id="placeholder">
-        <svg class="abstract-motif" viewBox="0 0 96 96" fill="none" aria-hidden="true">
-          <rect x="8" y="8" width="24" height="24" fill="#18181f"/>
-          <rect x="36" y="8" width="24" height="24" fill="#272730"/>
-          <rect x="64" y="8" width="24" height="24" fill="#ff3b30"/>
-          <rect x="8" y="36" width="24" height="24" fill="#272730"/>
-          <rect x="36" y="36" width="24" height="24" fill="#f4f4f5"/>
-          <rect x="64" y="36" width="24" height="24" fill="#18181f"/>
-          <rect x="8" y="64" width="24" height="24" fill="#18181f"/>
-          <rect x="36" y="64" width="24" height="24" fill="#18181f"/>
-          <rect x="64" y="64" width="24" height="24" fill="#272730"/>
-        </svg>
-        <div class="empty-title">Pixel art synthesis</div>
-        <div class="empty-sub">Drop an image, paste from clipboard, or test with an abstract sample.</div>
-        <button class="empty-link" id="placeholderSampleBtn">Load sample</button>
-      </div>
-
-      <div class="canvas-frame" id="canvasStage">
-        <canvas id="outputCanvas"></canvas>
-        <canvas id="originalOverlay"></canvas>
-        <div class="compare-line" id="compareDivider">
-          <div class="compare-knob">↔</div>
+      <div class="inspector-block">
+        <div class="block-head">
+          <span class="block-title">Parameters</span>
         </div>
-        <input type="range" class="compare-input" id="compareSlider" min="0" max="100" value="50">
-      </div>
-    </div>
 
-    <div class="palette-dock" id="paletteSection">
-      <div class="palette-swatches" id="paletteStrip"></div>
-      <div class="palette-hint" id="paletteHint">Click swatch to copy</div>
-    </div>
+        <div class="field">
+          <div class="field-head">
+            <span class="field-label">Pixel Size</span>
+            <span class="field-val" id="pixelSizeVal">8px</span>
+          </div>
+          <input type="range" id="pixelSize" min="3" max="24" value="8" step="1">
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span class="field-label">Output Width</span>
+            <span class="field-val" id="outputResVal">512px</span>
+          </div>
+          <input type="range" id="outputRes" min="128" max="1024" value="512" step="64">
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span class="field-label">Colors</span>
+            <span class="field-val" id="colorDepthVal">32</span>
+          </div>
+          <input type="range" id="colorDepth" min="4" max="128" value="32" step="4">
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span class="field-label">Contrast</span>
+            <span class="field-val" id="contrastVal">1.1×</span>
+          </div>
+          <input type="range" id="contrast" min="80" max="180" value="110" step="5">
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span class="field-label">Saturation</span>
+            <span class="field-val" id="saturationVal">1.3×</span>
+          </div>
+          <input type="range" id="saturation" min="50" max="250" value="130" step="10">
+        </div>
+      </div>
+
+      <div class="inspector-block">
+        <div class="block-head">
+          <span class="block-title">Rendering</span>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span class="field-label">Dithering</span>
+          </div>
+          <div class="seg">
+            <button class="seg-btn" data-dither="none">None</button>
+            <button class="seg-btn active" data-dither="ordered">Ordered</button>
+            <button class="seg-btn" data-dither="floyd">Floyd</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span class="field-label">Geometry</span>
+          </div>
+          <select id="styleSelect">
+            <option value="classic">Square</option>
+            <option value="grid">Grid</option>
+            <option value="rounded">Rounded</option>
+            <option value="circles">Circles</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="inspector-block">
+        <div class="auto-row">
+          <span class="auto-label">Live update</span>
+          <label class="switch">
+            <input type="checkbox" id="autoUpdateToggle" checked>
+            <span class="switch-track"></span>
+          </label>
+        </div>
+
+        <button class="btn-forge" id="convertBtn" disabled>Forge</button>
+
+        <div class="export-row">
+          <button class="btn-ghost" id="downloadBtn" disabled>PNG</button>
+          <button class="btn-ghost" id="downloadScaledBtn" disabled>4× PNG</button>
+          <button class="btn-ghost" id="copyBtn" disabled>Copy</button>
+        </div>
+
+        <div class="progress-line" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="stage-wrap">
+      <div class="stage-bar">
+        <div class="stage-meta" id="outputMeta">
+          <span>Grid <strong id="metaGrid">—</strong></span>
+          <span>Colors <strong id="metaColors">—</strong></span>
+          <span>Size <strong id="metaSize">—</strong></span>
+        </div>
+        <div class="stage-controls">
+          <div class="hud-seg">
+            <button class="hud-btn active" id="compareOffBtn" disabled>Result</button>
+            <button class="hud-btn" id="compareSplitBtn" disabled>Split</button>
+            <button class="hud-btn" id="peekOriginalBtn" disabled>Original</button>
+          </div>
+          <div class="hud-seg">
+            <button class="hud-btn active" data-zoom="fit" disabled>Fit</button>
+            <button class="hud-btn" data-zoom="1" disabled>1×</button>
+            <button class="hud-btn" data-zoom="2" disabled>2×</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-viewport">
+        <div class="empty-state" id="placeholder">
+          <div class="abstract-art" aria-hidden="true">
+            <span class="c1"></span><span></span><span class="c2"></span><span></span><span class="c1"></span><span></span>
+            <span></span><span class="c3"></span><span class="c3"></span><span class="c2"></span><span></span><span class="c1"></span>
+            <span class="c2"></span><span class="c3"></span><span class="ca"></span><span class="c3"></span><span class="c2"></span><span></span>
+            <span></span><span class="c2"></span><span class="c3"></span><span class="c3"></span><span class="c1"></span><span></span>
+            <span class="c1"></span><span></span><span class="c2"></span><span></span><span class="c3"></span><span class="ca"></span>
+            <span></span><span class="c1"></span><span></span><span class="c1"></span><span></span><span class="c2"></span>
+          </div>
+          <div class="empty-title">No image loaded</div>
+          <div class="empty-sub">Drop a file, paste from clipboard, or</div>
+          <button class="empty-link" id="placeholderSampleBtn">load sample artwork</button>
+        </div>
+
+        <div class="canvas-frame" id="canvasStage">
+          <canvas id="outputCanvas"></canvas>
+          <canvas id="originalOverlay"></canvas>
+          <div class="compare-line" id="compareDivider">
+            <div class="compare-knob">⇄</div>
+          </div>
+          <input type="range" class="compare-range" id="compareSlider" min="0" max="100" value="50">
+        </div>
+      </div>
+
+      <div class="palette-bar" id="paletteSection">
+        <span class="palette-label" id="paletteCount">Palette</span>
+        <div class="palette-swatches" id="paletteStrip"></div>
+      </div>
+    </section>
+
   </main>
+
+  <footer>
+    <div class="footer-note">Client-side pixel art synthesis · Zero upload</div>
+    <div class="footer-links">
+      <a class="social-link" href="https://github.com/aizayano" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X (Twitter)">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+      </a>
+      <a class="social-link" href="https://github.com/aizayano/pixelforge" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
 </div>
 
-<footer>
-  <div class="footer-note">PixelForge</div>
-  <div class="footer-links">
-    <a class="social-link" href="https://github.com/aizayano" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-      </svg>
-    </a>
-    <a class="social-link" href="https://github.com/aizayano/pixelforge" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-      </svg>
-    </a>
-  </div>
-</footer>
-
+<div class="toast" id="toast"></div>
 <canvas id="workCanvas" style="display:none"></canvas>
 
 <script>
+// ============================================================
+//  PixelForge — pure client-side pixel art studio
+// ============================================================
+
 const DEFAULTS = {
   pixelSize: 8,
   outputRes: 512,
@@ -1090,9 +1083,10 @@ const state = {
   pendingConvert: false,
 };
 
+// --- DOM refs ---
 const fileInput = document.getElementById('fileInput');
 const dropZone = document.getElementById('dropZone');
-const sourceBar = document.getElementById('sourceBar');
+const sourceCard = document.getElementById('sourceCard');
 const thumbPreview = document.getElementById('thumbPreview');
 const sourceNameEl = document.getElementById('sourceName');
 const sourceDimsEl = document.getElementById('sourceDims');
@@ -1111,12 +1105,12 @@ const compareSlider = document.getElementById('compareSlider');
 const workCanvas = document.getElementById('workCanvas');
 const placeholder = document.getElementById('placeholder');
 
-const progressLine = document.getElementById('progressLine');
+const progressBar = document.getElementById('progressBar');
 const progressFill = document.getElementById('progressFill');
-const viewportStats = document.getElementById('viewportStats');
 const paletteSection = document.getElementById('paletteSection');
 const paletteStrip = document.getElementById('paletteStrip');
-const paletteHint = document.getElementById('paletteHint');
+const paletteCount = document.getElementById('paletteCount');
+const toastEl = document.getElementById('toast');
 
 const compareOffBtn = document.getElementById('compareOffBtn');
 const compareSplitBtn = document.getElementById('compareSplitBtn');
@@ -1127,15 +1121,16 @@ const wctx = workCanvas.getContext('2d', { willReadFrequently: true });
 const octx = outputCanvas.getContext('2d');
 const origCtx = originalOverlay.getContext('2d');
 
-let hintTimer = null;
-function flashPaletteHint(text) {
-  paletteHint.textContent = text;
-  clearTimeout(hintTimer);
-  hintTimer = setTimeout(() => {
-    paletteHint.textContent = 'Click swatch to copy';
-  }, 1600);
+// --- Toast ---
+let toastTimer = null;
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
 }
 
+// --- Debounced auto-convert ---
 let autoTimer = null;
 function scheduleAutoConvert() {
   if (!state.autoUpdate || !state.sourceImage) return;
@@ -1143,6 +1138,7 @@ function scheduleAutoConvert() {
   autoTimer = setTimeout(() => convert().catch(console.error), 140);
 }
 
+// --- Range inputs ---
 const rangeConfigs = [
   { id: 'pixelSize',  key: 'pixelSize',  display: 'pixelSizeVal',  fmt: v => `${v}px` },
   { id: 'outputRes',  key: 'outputRes',  display: 'outputResVal',  fmt: v => `${v}px` },
@@ -1153,14 +1149,14 @@ const rangeConfigs = [
 
 function syncControlsFromState() {
   rangeConfigs.forEach(({ id, key, display, fmt }) => {
-    document.getElementById(id).value = state[key];
-    document.getElementById(display).textContent = fmt(state[key]);
+    const el = document.getElementById(id);
+    const lbl = document.getElementById(display);
+    el.value = state[key];
+    lbl.textContent = fmt(state[key]);
   });
+  document.getElementById('styleSelect').value = state.style;
   document.querySelectorAll('[data-dither]').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.dither === state.dither);
-  });
-  document.querySelectorAll('[data-style]').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.style === state.style);
   });
 }
 
@@ -1175,6 +1171,12 @@ rangeConfigs.forEach(({ id, key, display, fmt }) => {
   });
 });
 
+document.getElementById('styleSelect').addEventListener('change', e => {
+  state.style = e.target.value;
+  clearActivePreset();
+  scheduleAutoConvert();
+});
+
 document.querySelectorAll('[data-dither]').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('[data-dither]').forEach(b => b.classList.remove('active'));
@@ -1185,21 +1187,12 @@ document.querySelectorAll('[data-dither]').forEach(btn => {
   });
 });
 
-document.querySelectorAll('[data-style]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('[data-style]').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    state.style = btn.dataset.style;
-    clearActivePreset();
-    scheduleAutoConvert();
-  });
-});
-
 autoUpdateToggle.addEventListener('change', e => {
   state.autoUpdate = e.target.checked;
   if (state.autoUpdate && state.sourceImage) scheduleAutoConvert();
 });
 
+// --- Presets ---
 function clearActivePreset() {
   document.querySelectorAll('[data-preset]').forEach(p => p.classList.remove('active'));
 }
@@ -1221,22 +1214,26 @@ document.getElementById('resetBtn').addEventListener('click', () => {
   syncControlsFromState();
   clearActivePreset();
   if (state.sourceImage) convert().catch(console.error);
+  showToast('Reset to defaults');
 });
 
+// --- File & Image Loading ---
 function setSourceImage(img, name = 'image.png', dataUrl = null) {
   state.sourceImage = img;
   state.sourceName = name;
   thumbPreview.src = dataUrl || img.src;
   sourceNameEl.textContent = name;
   sourceDimsEl.textContent = `${img.width} × ${img.height}`;
-  dropZone.style.display = 'none';
-  sourceBar.classList.add('visible');
+  sourceCard.classList.add('visible');
   convertBtn.disabled = false;
   convert().catch(console.error);
 }
 
 function loadFile(file) {
-  if (!file || !file.type.startsWith('image/')) return;
+  if (!file || !file.type.startsWith('image/')) {
+    showToast('Unsupported file type');
+    return;
+  }
   const reader = new FileReader();
   reader.onload = e => {
     const img = new Image();
@@ -1248,12 +1245,13 @@ function loadFile(file) {
 
 function clearSource() {
   state.sourceImage = null;
-  sourceBar.classList.remove('visible');
-  dropZone.style.display = 'block';
+  sourceCard.classList.remove('visible');
   canvasStage.classList.remove('visible');
-  placeholder.style.display = 'flex';
+  placeholder.style.display = 'block';
   paletteSection.classList.remove('visible');
-  viewportStats.textContent = 'No image loaded';
+  document.getElementById('metaGrid').textContent = '—';
+  document.getElementById('metaColors').textContent = '—';
+  document.getElementById('metaSize').textContent = '—';
   convertBtn.disabled = true;
   downloadBtn.disabled = true;
   downloadScaledBtn.disabled = true;
@@ -1272,69 +1270,106 @@ dropZone.addEventListener('drop', e => {
   loadFile(e.dataTransfer.files[0]);
 });
 
+// --- Abstract Bauhaus/Geometric Sample Artwork ---
 function loadSampleArtwork() {
   const c = document.createElement('canvas');
   c.width = 640;
   c.height = 480;
   const ctx = c.getContext('2d');
 
-  // Abstract Bauhaus / modern geometric gradient composition
   const bg = ctx.createLinearGradient(0, 0, 640, 480);
-  bg.addColorStop(0, '#111116');
-  bg.addColorStop(0.55, '#1e1b2e');
-  bg.addColorStop(1, '#2b192e');
+  bg.addColorStop(0, '#14141c');
+  bg.addColorStop(1, '#261729');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 640, 480);
 
-  const orb = ctx.createRadialGradient(260, 200, 10, 260, 200, 170);
-  orb.addColorStop(0, '#ff4d3d');
-  orb.addColorStop(0.55, '#d9264e');
-  orb.addColorStop(1, 'rgba(217, 38, 78, 0)');
-  ctx.fillStyle = orb;
+  // Sun disc
+  const sun = ctx.createLinearGradient(0, 90, 0, 310);
+  sun.addColorStop(0, '#ff9f43');
+  sun.addColorStop(1, '#ff3b1d');
+  ctx.fillStyle = sun;
   ctx.beginPath();
-  ctx.arc(260, 200, 170, 0, Math.PI * 2);
+  ctx.arc(320, 210, 110, 0, Math.PI * 2);
   ctx.fill();
 
-  const orb2 = ctx.createRadialGradient(440, 300, 10, 440, 300, 140);
-  orb2.addColorStop(0, '#f4f4f5');
-  orb2.addColorStop(0.4, '#71717a');
-  orb2.addColorStop(1, 'rgba(113, 113, 122, 0)');
-  ctx.fillStyle = orb2;
+  // Architectural ridges
+  ctx.fillStyle = '#1b1624';
   ctx.beginPath();
-  ctx.arc(440, 300, 140, 0, Math.PI * 2);
+  ctx.moveTo(0, 340);
+  ctx.lineTo(140, 220);
+  ctx.lineTo(270, 300);
+  ctx.lineTo(410, 195);
+  ctx.lineTo(540, 285);
+  ctx.lineTo(640, 230);
+  ctx.lineTo(640, 480);
+  ctx.lineTo(0, 480);
+  ctx.closePath();
   ctx.fill();
 
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
-  ctx.fillRect(110, 110, 180, 260);
-  ctx.fillStyle = '#ff3b30';
-  ctx.fillRect(380, 96, 120, 120);
+  ctx.fillStyle = '#0d0d12';
+  ctx.beginPath();
+  ctx.moveTo(0, 390);
+  ctx.lineTo(190, 290);
+  ctx.lineTo(350, 360);
+  ctx.lineTo(510, 270);
+  ctx.lineTo(640, 350);
+  ctx.lineTo(640, 480);
+  ctx.lineTo(0, 480);
+  ctx.closePath();
+  ctx.fill();
 
   const url = c.toDataURL('image/png');
   const img = new Image();
-  img.onload = () => setSourceImage(img, 'abstract_sample.png', url);
+  img.onload = () => setSourceImage(img, 'sample_monolith.png', url);
   img.src = url;
 }
 
 document.getElementById('sampleBtn').addEventListener('click', loadSampleArtwork);
 document.getElementById('placeholderSampleBtn').addEventListener('click', loadSampleArtwork);
 
+// --- Clipboard Paste ---
 document.addEventListener('paste', e => {
   const items = e.clipboardData?.items;
   if (!items) return;
   for (const item of items) {
     if (item.type.startsWith('image/')) {
       const file = item.getAsFile();
-      if (file) loadFile(file);
+      if (file) {
+        loadFile(file);
+        showToast('Pasted image');
+      }
       break;
     }
   }
 });
 
+document.getElementById('pasteBtn').addEventListener('click', async () => {
+  try {
+    const items = await navigator.clipboard.read();
+    for (const item of items) {
+      const imgType = item.types.find(t => t.startsWith('image/'));
+      if (imgType) {
+        const blob = await item.getType(imgType);
+        loadFile(new File([blob], 'pasted.png', { type: imgType }));
+        showToast('Pasted image');
+        return;
+      }
+    }
+    showToast('No image in clipboard');
+  } catch {
+    showToast('Use Ctrl+V to paste');
+  }
+});
+
+// --- Progress ---
 function setProgress(pct) {
-  progressLine.classList.add('active');
-  progressFill.style.width = `${pct}%`;
+  progressBar.classList.add('visible');
+  progressFill.style.width = pct + '%';
 }
 
+// ============================================================
+//  CORE: K-Means color quantization
+// ============================================================
 function quantizeColors(pixels, k, maxIter = 20) {
   const n = pixels.length / 4;
   if (n === 0) return [[0, 0, 0]];
@@ -1476,6 +1511,9 @@ function ditherFloydSteinberg(pixelData, w, h, palette) {
   return result;
 }
 
+// ============================================================
+//  MAIN CONVERT
+// ============================================================
 async function convert() {
   if (!state.sourceImage) return;
   if (state.isConverting) {
@@ -1487,7 +1525,7 @@ async function convert() {
   convertBtn.disabled = true;
 
   try {
-    setProgress(15);
+    setProgress(12);
     await sleep(6);
 
     const src = state.sourceImage;
@@ -1507,18 +1545,20 @@ async function convert() {
     wctx.clearRect(0, 0, sw, sh);
     wctx.drawImage(src, 0, 0, sw, sh);
 
+    setProgress(28);
+    await sleep(6);
     let imgData = wctx.getImageData(0, 0, sw, sh);
     imgData = applyAdjustments(imgData, state.contrast, state.saturation);
     wctx.putImageData(imgData, 0, 0);
-
-    setProgress(35);
-    await sleep(6);
 
     const aspect = sh / sw;
     const gridW = Math.max(4, Math.round(outRes / ps));
     const gridH = Math.max(4, Math.round(gridW * aspect));
     const blockSrcW = sw / gridW;
     const blockSrcH = sh / gridH;
+
+    setProgress(44);
+    await sleep(6);
 
     const blocks = [];
     const rawData = wctx.getImageData(0, 0, sw, sh).data;
@@ -1543,7 +1583,7 @@ async function convert() {
       }
     }
 
-    setProgress(60);
+    setProgress(64);
     await sleep(6);
 
     const sampleEvery = Math.max(1, Math.floor(blocks.length / 2000));
@@ -1578,6 +1618,9 @@ async function convert() {
     } else {
       mappedBlocks = blocks.map(b => nearestColor(b[0], b[1], b[2], palette));
     }
+
+    setProgress(92);
+    await sleep(6);
 
     const finalW = gridW * ps;
     const finalH = gridH * ps;
@@ -1623,11 +1666,14 @@ async function convert() {
     applyZoom();
     updateCompareView();
 
-    viewportStats.innerHTML = `<span>${gridW}×${gridH}</span> grid · <span>${palette.length}</span> colors · <span>${finalW}×${finalH}</span> px`;
+    document.getElementById('metaGrid').textContent = `${gridW}×${gridH}`;
+    document.getElementById('metaColors').textContent = palette.length;
+    document.getElementById('metaSize').textContent = `${finalW}×${finalH}`;
 
     paletteSection.classList.add('visible');
+    paletteCount.textContent = `Palette (${palette.length})`;
     paletteStrip.innerHTML = '';
-    palette.slice(0, 48).forEach(c => {
+    palette.slice(0, 64).forEach(c => {
       const hex = rgbToHex(c[0], c[1], c[2]);
       const swEl = document.createElement('button');
       swEl.type = 'button';
@@ -1636,13 +1682,13 @@ async function convert() {
       swEl.title = hex;
       swEl.addEventListener('click', () => {
         navigator.clipboard?.writeText(hex);
-        flashPaletteHint(`Copied ${hex}`);
+        showToast(hex);
       });
       paletteStrip.appendChild(swEl);
     });
 
     setProgress(100);
-    setTimeout(() => progressLine.classList.remove('active'), 250);
+    setTimeout(() => progressBar.classList.remove('visible'), 250);
 
     downloadBtn.disabled = false;
     downloadScaledBtn.disabled = false;
@@ -1679,6 +1725,7 @@ function roundRect(ctx, x, y, w, h, r) {
 
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
+// --- Viewport Toolbar ---
 function setToolbarEnabled(enabled) {
   compareOffBtn.disabled = !enabled;
   compareSplitBtn.disabled = !enabled;
@@ -1729,7 +1776,7 @@ function applyZoom() {
     outputCanvas.style.width = '';
     outputCanvas.style.height = '';
     outputCanvas.style.maxWidth = '100%';
-    outputCanvas.style.maxHeight = 'calc(100vh - 220px)';
+    outputCanvas.style.maxHeight = 'calc(100vh - 210px)';
   } else {
     const scale = parseFloat(state.zoom);
     outputCanvas.style.maxWidth = 'none';
@@ -1748,6 +1795,7 @@ document.querySelectorAll('[data-zoom]').forEach(btn => {
   });
 });
 
+// --- Export ---
 convertBtn.addEventListener('click', () => convert().catch(console.error));
 
 downloadBtn.addEventListener('click', () => {
@@ -1775,13 +1823,14 @@ copyBtn.addEventListener('click', () => {
   outputCanvas.toBlob(async blob => {
     try {
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-      flashPaletteHint('Image copied');
+      showToast('Copied to clipboard');
     } catch {
-      flashPaletteHint('Copy blocked');
+      showToast('Copy blocked by browser');
     }
   }, 'image/png');
 });
 
+// --- Page-wide drag & drop ---
 document.addEventListener('dragover', e => e.preventDefault());
 document.addEventListener('drop', e => {
   e.preventDefault();
