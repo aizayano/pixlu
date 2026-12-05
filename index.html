@@ -24,6 +24,32 @@
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #27272a var(--bg);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #222228;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3f3f46;
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: var(--bg);
+  }
+
   html, body {
     height: 100%;
     background: var(--bg);
@@ -216,21 +242,9 @@
   }
 
   .hero-matrix {
-    display: grid;
-    grid-template-columns: repeat(8, 8px);
-    gap: 3px;
+    display: block;
+    flex-shrink: 0;
   }
-
-  .hero-matrix span {
-    width: 8px;
-    height: 8px;
-    background: transparent;
-  }
-
-  .hero-matrix .m1 { background: rgba(255, 255, 255, 0.06); }
-  .hero-matrix .m2 { background: rgba(255, 255, 255, 0.16); }
-  .hero-matrix .m3 { background: var(--text); }
-  .hero-matrix .ma { background: var(--accent); }
 
   /* Main Split Shell */
   .shell {
@@ -696,22 +710,11 @@
   }
 
   .abstract-art {
-    width: 96px;
-    height: 96px;
+    width: 112px;
+    height: 112px;
     margin: 0 auto 22px;
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 3px;
+    display: block;
   }
-
-  .abstract-art span {
-    background: transparent;
-  }
-
-  .abstract-art .c1 { background: rgba(255, 255, 255, 0.06); }
-  .abstract-art .c2 { background: rgba(255, 255, 255, 0.16); }
-  .abstract-art .c3 { background: var(--text); }
-  .abstract-art .ca { background: var(--accent); }
 
   .empty-title {
     font-size: 13px;
@@ -1008,12 +1011,28 @@
       <p class="hero-sub">Adaptive k-means palette quantization and deterministic dithering—entirely inside your browser.</p>
     </div>
     <div class="hero-aside">
-      <div class="hero-matrix" aria-hidden="true">
-        <span class="m1"></span><span></span><span class="m2"></span><span class="m1"></span><span></span><span class="m2"></span><span></span><span class="m1"></span>
-        <span></span><span class="m3"></span><span class="m2"></span><span></span><span class="m3"></span><span class="ma"></span><span class="m2"></span><span></span>
-        <span class="m2"></span><span class="ma"></span><span class="m3"></span><span class="m1"></span><span></span><span class="m3"></span><span class="m1"></span><span class="m2"></span>
-        <span></span><span class="m1"></span><span></span><span class="m2"></span><span class="m1"></span><span></span><span class="m3"></span><span class="m1"></span>
-      </div>
+      <svg class="hero-matrix" width="124" height="36" viewBox="0 0 124 36" fill="none" aria-hidden="true">
+        <line x1="0" y1="35.5" x2="124" y2="35.5" stroke="rgba(255,255,255,0.1)"/>
+        <rect x="4" y="24" width="8" height="8" fill="#1e1e24"/>
+        <rect x="16" y="16" width="8" height="8" fill="#27272e"/>
+        <rect x="16" y="24" width="8" height="8" fill="#1e1e24"/>
+        <rect x="28" y="8" width="8" height="8" fill="#52525b"/>
+        <rect x="28" y="16" width="8" height="8" fill="#27272e"/>
+        <rect x="28" y="24" width="8" height="8" fill="#1e1e24"/>
+        <rect x="40" y="16" width="8" height="8" fill="#f4f4f5"/>
+        <rect x="40" y="24" width="8" height="8" fill="#3f3f46"/>
+        <rect x="52" y="8" width="8" height="8" fill="#ff3b1d"/>
+        <rect x="52" y="16" width="8" height="8" fill="#f4f4f5"/>
+        <rect x="52" y="24" width="8" height="8" fill="#27272e"/>
+        <rect x="64" y="16" width="8" height="8" fill="#52525b"/>
+        <rect x="64" y="24" width="8" height="8" fill="#27272e"/>
+        <rect x="76" y="24" width="8" height="8" fill="#3f3f46"/>
+        <rect x="88" y="16" width="8" height="8" fill="#27272e"/>
+        <rect x="88" y="24" width="8" height="8" fill="#1e1e24"/>
+        <rect x="100" y="8" width="8" height="8" fill="#f4f4f5"/>
+        <rect x="100" y="24" width="8" height="8" fill="#27272e"/>
+        <rect x="112" y="24" width="8" height="8" fill="#ff3b1d"/>
+      </svg>
       <div class="hero-specs">
         <div class="spec-item">
           <span class="spec-val">4–128</span>
@@ -1186,14 +1205,25 @@
 
       <div class="stage-viewport">
         <div class="empty-state" id="placeholder">
-          <div class="abstract-art" aria-hidden="true">
-            <span class="c1"></span><span></span><span class="c2"></span><span></span><span class="c1"></span><span></span>
-            <span></span><span class="c3"></span><span class="c3"></span><span class="c2"></span><span></span><span class="c1"></span>
-            <span class="c2"></span><span class="c3"></span><span class="ca"></span><span class="c3"></span><span class="c2"></span><span></span>
-            <span></span><span class="c2"></span><span class="c3"></span><span class="c3"></span><span class="c1"></span><span></span>
-            <span class="c1"></span><span></span><span class="c2"></span><span></span><span class="c3"></span><span class="ca"></span>
-            <span></span><span class="c1"></span><span></span><span class="c1"></span><span></span><span class="c2"></span>
-          </div>
+          <svg class="abstract-art" viewBox="0 0 112 112" fill="none" aria-hidden="true">
+            <rect x="8.5" y="8.5" width="95" height="95" stroke="rgba(255,255,255,0.12)"/>
+            <line x1="56" y1="8" x2="56" y2="104" stroke="rgba(255,255,255,0.05)"/>
+            <line x1="8" y1="56" x2="104" y2="56" stroke="rgba(255,255,255,0.05)"/>
+            <line x1="20" y1="92" x2="92" y2="20" stroke="rgba(255,255,255,0.12)"/>
+            <rect x="20" y="68" width="12" height="12" fill="#1b1b21"/>
+            <rect x="32" y="56" width="12" height="12" fill="#27272e"/>
+            <rect x="32" y="68" width="12" height="12" fill="#1b1b21"/>
+            <rect x="44" y="44" width="12" height="12" fill="#52525b"/>
+            <rect x="44" y="56" width="12" height="12" fill="#27272e"/>
+            <rect x="56" y="32" width="12" height="12" fill="#f4f4f5"/>
+            <rect x="56" y="44" width="12" height="12" fill="#3f3f46"/>
+            <rect x="68" y="32" width="12" height="12" fill="#ff3b1d"/>
+            <rect x="68" y="44" width="12" height="12" fill="#f4f4f5"/>
+            <rect x="68" y="56" width="12" height="12" fill="#27272e"/>
+            <rect x="80" y="20" width="12" height="12" fill="#27272e"/>
+            <rect x="80" y="68" width="12" height="12" fill="#ff3b1d"/>
+            <path d="M4 8H12M8 4V12M100 8H108M104 4V12M4 104H12M8 100V108M100 104H108M104 100V108" stroke="rgba(255,255,255,0.28)"/>
+          </svg>
           <div class="empty-title">No image loaded</div>
           <div class="empty-sub">Drop a file, paste from clipboard, or</div>
           <button class="empty-link" id="placeholderSampleBtn">load sample artwork</button>
