@@ -764,6 +764,7 @@
   }
 
   .canvas-frame.visible { display: inline-block; }
+  .canvas-frame.is-splitting { cursor: ew-resize; touch-action: none; }
 
   canvas#outputCanvas {
     display: block;
@@ -798,26 +799,15 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
     background: var(--accent);
     color: #fff;
     font-family: var(--font-mono);
     font-size: 9px;
     display: grid;
     place-items: center;
-  }
-
-  .compare-range {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    cursor: ew-resize;
-    z-index: 12;
-    display: none;
-    margin: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
   }
 
   /* Bottom Palette Bar */
@@ -1215,7 +1205,6 @@
           <div class="compare-line" id="compareDivider">
             <div class="compare-knob">⇄</div>
           </div>
-          <input type="range" class="compare-range" id="compareSlider" min="0" max="100" value="50">
         </div>
       </div>
 
@@ -1288,6 +1277,7 @@ const state = {
   lastPalette: [],
   autoUpdate: true,
   compareMode: 'off',
+  splitPos: 50,
   zoom: 'fit',
   isConverting: false,
   pendingConvert: false,
@@ -1311,7 +1301,6 @@ const canvasStage = document.getElementById('canvasStage');
 const outputCanvas = document.getElementById('outputCanvas');
 const originalOverlay = document.getElementById('originalOverlay');
 const compareDivider = document.getElementById('compareDivider');
-const compareSlider = document.getElementById('compareSlider');
 const workCanvas = document.getElementById('workCanvas');
 const placeholder = document.getElementById('placeholder');
 
@@ -1944,22 +1933,22 @@ function setToolbarEnabled(enabled) {
 }
 
 function updateCompareView() {
-  const pct = compareSlider.value;
+  const pct = state.splitPos;
   if (state.compareMode === 'split') {
     originalOverlay.style.display = 'block';
     originalOverlay.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
     compareDivider.style.display = 'block';
     compareDivider.style.left = `${pct}%`;
-    compareSlider.style.display = 'block';
+    canvasStage.classList.add('is-splitting');
   } else if (state.compareMode === 'peek') {
     originalOverlay.style.display = 'block';
     originalOverlay.style.clipPath = 'inset(0 0 0 0)';
     compareDivider.style.display = 'none';
-    compareSlider.style.display = 'none';
+    canvasStage.classList.remove('is-splitting');
   } else {
     originalOverlay.style.display = 'none';
     compareDivider.style.display = 'none';
-    compareSlider.style.display = 'none';
+    canvasStage.classList.remove('is-splitting');
   }
   compareOffBtn.classList.toggle('active', state.compareMode === 'off');
   compareSplitBtn.classList.toggle('active', state.compareMode === 'split');
@@ -1967,7 +1956,37 @@ function updateCompareView() {
 
 compareOffBtn.addEventListener('click', () => { state.compareMode = 'off'; updateCompareView(); });
 compareSplitBtn.addEventListener('click', () => { state.compareMode = 'split'; updateCompareView(); });
-compareSlider.addEventListener('input', updateCompareView);
+
+let isDraggingSplit = false;
+function updateSplitFromClientX(clientX) {
+  const rect = canvasStage.getBoundingClientRect();
+  if (!rect.width) return;
+  const pct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+  state.splitPos = pct;
+  updateCompareView();
+}
+
+canvasStage.addEventListener('pointerdown', e => {
+  if (state.compareMode !== 'split') return;
+  isDraggingSplit = true;
+  canvasStage.setPointerCapture?.(e.pointerId);
+  updateSplitFromClientX(e.clientX);
+});
+
+canvasStage.addEventListener('pointermove', e => {
+  if (!isDraggingSplit || state.compareMode !== 'split') return;
+  updateSplitFromClientX(e.clientX);
+});
+
+const stopSplitDrag = e => {
+  if (!isDraggingSplit) return;
+  isDraggingSplit = false;
+  if (e?.pointerId !== undefined) {
+    try { canvasStage.releasePointerCapture(e.pointerId); } catch {}
+  }
+};
+canvasStage.addEventListener('pointerup', stopSplitDrag);
+canvasStage.addEventListener('pointercancel', stopSplitDrag);
 
 peekOriginalBtn.addEventListener('mousedown', () => { state.compareMode = 'peek'; updateCompareView(); });
 peekOriginalBtn.addEventListener('touchstart', e => { e.preventDefault(); state.compareMode = 'peek'; updateCompareView(); });
