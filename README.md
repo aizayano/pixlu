@@ -1,0 +1,36 @@
+# PixelForge
+
+A pure client-side pixel art studio that converts any image into pixel art directly in your browser—no servers, no uploads, and zero dependencies.
+
+## Features
+
+- **100% Local Processing**: Everything runs in-browser using HTML5 Canvas and JavaScript.
+- **K-Means Color Quantization**: Extracts an adaptive palette (4–128 colors) with perceptual color weighting.
+- **Dithering Modes**: Choose between **None**, **Ordered** (8×8 Bayer matrix), and **Floyd-Steinberg** error diffusion.
+- **Pixel Styles**: Render as **Classic Square**, **Square + Grid Lines**, **Rounded Pixels**, or **Circle Dots**.
+- **Tone & Grid Controls**: Adjust pixel size (`3px–24px`), output width (`128px–1024px`), contrast, and saturation, with optional **Auto-update on change**.
+- **Quick Presets**: One-click presets for **8-Bit Retro**, **Lo-Fi 8 Colors**, **Crisp 16-Bit**, and **Vibrant Poster**.
+- **Viewport & Comparison**:
+  - **Split Compare** slider and **Hold: Original** peek mode.
+  - **Fit / 1× / 2×** zoom on a transparency checkerboard stage.
+- **Convenient Input & Export**:
+  - Drag & drop, file picker, clipboard paste (`Ctrl+V`), or a built-in synthwave sample image.
+  - Click any swatch in the extracted palette to copy its `#HEX` code.
+  - Download native **PNG**, **4× upscaled PNG**, or copy the result directly to your clipboard.
+
+## Usage
+
+Open `index.html` in any modern web browser, or serve the folder locally:
+
+```bash
+npx serve .
+```
+
+## License
+
+[MIT](LICENSE) © 2026 Aizayano
+
+## Links
+
+- X: [aizayano](https://github.com/aizayano)
+- GitHub: [aizayano/pixelforge](https://github.com/aizayano/pixelforge)
