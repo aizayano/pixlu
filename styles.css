@@ -526,35 +526,6 @@
     opacity: 0.45;
   }
 
-  .share-x-link {
-    margin-top: 8px;
-    min-height: 34px;
-    width: 100%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    border: 1px solid var(--line);
-    background: transparent;
-    color: var(--muted);
-    text-decoration: none;
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.04em;
-    transition: border-color 0.12s, color 0.12s, background 0.12s;
-  }
-
-  .share-x-link:hover {
-    border-color: var(--ink);
-    color: var(--ink);
-    background: #141418;
-  }
-
-  .share-x-link svg {
-    width: 12px;
-    height: 12px;
-  }
-
   .progress-line {
     position: absolute;
     top: 0;
@@ -1250,7 +1221,6 @@
     }
 
     body.has-image .export-block .block-title { display: none; }
-    body.has-image .export-block .share-x-link { display: none; }
 
     body.has-image .export-block .export-row {
       max-width: none;
